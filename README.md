@@ -22,6 +22,9 @@ tree2fs tree.txt --base-dir /path/to/project
 
 # Include root directory in creation
 tree2fs tree.txt --no-skip-root
+
+# NEW: Use JSON input format
+tree2fs tree.json -f json
 ```
 
 ### Python API Usage
@@ -60,6 +63,28 @@ project/
 │   └── test_main.py
 └── docs/
     └── index.md
+```
+
+## JSON File Format (With file contents)
+```
+{
+  "project/": {
+    "README.md": "# Project Title\nThis is the project description.\n##Subtopic\nMore details.",
+    "LICENSE": "MIT License",
+    "src/": {
+      "__init__.py": "",
+      "main.py": "from utils import add_two_numbers\n\ndef main():\n    print(add_two_numbers(2, 3))",
+      "utils.py": "def add_two_numbers(a, b):\n    return a + b"
+    },
+    "tests/": {
+      "__init__.py": "",
+      "test_main.py": "#TODO: Add tests for main.py"
+    },
+    "docs/": {
+      "index.md": "# Project Documentation\n\n## Table of Contents\n\n- [Installation](#installation)\n- [Usage](#usage)\n- [Contributing](#contributing)\n"
+    }
+  }
+}
 ```
 
 - Directories end with `/`
